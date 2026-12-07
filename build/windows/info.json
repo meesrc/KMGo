@@ -1,0 +1,17 @@
+{
+	"fixed": {
+		"file_version": "1.0.1",
+		"product_version": "1.0.1"
+	},
+	"info": {
+		"0409": {
+			"FileVersion": "1.0.1",
+			"ProductVersion": "1.0.1",
+			"CompanyName": "KMGo",
+			"FileDescription": "Keyboard and mouse sharing between computers",
+			"LegalCopyright": "KMGo",
+			"ProductName": "KMGo",
+			"Comments": "KMGo"
+		}
+	}
+}

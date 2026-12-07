@@ -1,0 +1,8 @@
+bin
+node_modules
+frontend/dist
+frontend/bindings
+*.syso
+data
+build/windows/nsis/MicrosoftEdgeWebview2Setup.exe
+.task

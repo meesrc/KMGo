@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="color-scheme" content="light dark"/>
+    <title>KMGo</title>
+</head>
+<body>
+<div id="app">
+    <header>
+        <div class="brand">
+            <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="2" y="6" width="17" height="12" rx="3" fill="currentColor" opacity=".35"/>
+                <rect x="13" y="13" width="17" height="12" rx="3" fill="currentColor"/>
+            </svg>
+            <h1>KMGo</h1>
+        </div>
+        <div class="header-right">
+            <select id="lang" class="lang" data-i18n-title="language"></select>
+            <span id="status" class="pill">未运行</span>
+        </div>
+    </header>
+
+    <div id="unsupported" class="banner" hidden data-i18n="unsupported"></div>
+
+    <main class="cols">
+        <div class="col">
+    <div class="segmented" id="mode">
+        <button data-mode="server">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="2"/><path d="M7 17h6M10 13.5V17"/></svg>
+            <span><span data-i18n="server"></span><small data-i18n="serverSub"></small></span>
+        </button>
+        <button data-mode="client">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4.5" width="12" height="8" rx="1.5"/><path d="M2 15.5h16"/></svg>
+            <span><span data-i18n="client"></span><small data-i18n="clientSub"></small></span>
+        </button>
+    </div>
+    <section class="card">
+        <div class="grid2">
+            <label class="field"><span data-i18n="name"></span><input id="name" maxlength="64" spellcheck="false"/></label>
+            <label class="field" id="portField"><span id="portLabel"></span><input id="port" type="number" min="1" max="65535"/></label>
+        </div>
+
+        <div id="serverFields">
+            <label class="field"><span data-i18n="password"></span>
+                <span class="with-action">
+                    <input id="passwordS" class="mono" spellcheck="false" autocomplete="off"/>
+                    <button type="button" class="ghost" id="copyPassword" data-i18n-title="copyPassword" data-i18n="copy"></button>
+                </span>
+            </label>
+            <div class="field"><span data-i18n="localAddr"></span><small class="tip" data-i18n="clickToCopy"></small>
+                <div id="addrs" class="chips"></div>
+            </div>
+        </div>
+
+        <div id="clientFields" hidden>
+            <label class="field"><span data-i18n="serverAddr"></span><input id="serverAddr" class="mono" placeholder="192.168.1.10" spellcheck="false"/></label>
+            <label class="field"><span data-i18n="password"></span><input id="passwordC" class="mono" spellcheck="false" autocomplete="off"/></label>
+        </div>
+
+        <button id="toggle" class="primary"></button>
+        <p id="error" class="error" hidden></p>
+    </section>
+    <section class="card list">
+        <div id="syncRows">
+            <label class="row">
+                <span><span data-i18n="syncText"></span><small data-i18n="syncTextSub"></small></span>
+                <input id="syncText" type="checkbox" class="switch"/>
+            </label>
+            <label class="row">
+                <span><span data-i18n="syncFiles"></span><small data-i18n="syncFilesSub"></small></span>
+                <input id="syncFiles" type="checkbox" class="switch"/>
+            </label>
+        </div>
+        <label class="row" id="trayLabel">
+            <span><span data-i18n="closeToTray"></span><small data-i18n="closeToTraySub"></small></span>
+            <input id="closeToTray" type="checkbox" class="switch"/>
+        </label>
+        <label class="row">
+            <span><span data-i18n="autoStart"></span><small data-i18n="autoStartSub"></small></span>
+            <input id="autoStart" type="checkbox" class="switch"/>
+        </label>
+    </section>
+        </div>
+        <div class="col">
+    <section class="card" id="layoutCard">
+        <h2 data-i18n="layout"></h2>
+        <p class="hint" data-i18n="layoutHint"></p>
+        <div class="layout">
+            <select data-edge="top" class="top"></select>
+            <select data-edge="left" class="left"></select>
+            <div class="me" id="me">
+                <div class="screen"><span data-i18n="me"></span></div>
+                <div class="stand"></div>
+            </div>
+            <select data-edge="right" class="right"></select>
+            <select data-edge="bottom" class="bottom"></select>
+        </div>
+    </section>
+    <section class="card list" id="hotkeyCard">
+        <div class="row plain">
+            <span><span data-i18n="hkLock"></span><small data-i18n="hkLockSub"></small></span>
+            <span class="hk"><button type="button" class="hkbtn" data-hotkey="lock"></button><button type="button" class="hkclear" data-clear="lock" data-i18n-title="disable">×</button></span>
+        </div>
+        <div class="row plain">
+            <span><span data-i18n="hkLocal"></span><small data-i18n="hkLocalSub"></small></span>
+            <span class="hk"><button type="button" class="hkbtn" data-hotkey="local"></button><button type="button" class="hkclear" data-clear="local" data-i18n-title="disable">×</button></span>
+        </div>
+    </section>
+
+    <section class="card grow">
+        <div class="card-head">
+            <h2 data-i18n="log"></h2>
+            <button type="button" class="ghost" id="clearLog" data-i18n="clear"></button>
+        </div>
+        <pre id="log"></pre>
+    </section>
+        </div>
+    </main>
+</div>
+<div id="toast" hidden></div>
+<script src="./src/main.js" type="module"></script>
+</body>
+</html>
