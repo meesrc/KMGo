@@ -8,16 +8,27 @@
 
 ![KMGo 主窗口](docs/screenshot-zh.png)
 
-## 平台状态
+## 平台支持
 
-| 平台 | 实现方式 | 状态 |
+| 平台 | 实现方式 |
+| --- | --- |
+| Windows | 低级钩子 + `SendInput` |
+| Linux X11 | 纯 Go X11 协议（抓取 + XTEST） |
+| Linux Wayland | InputCapture / RemoteDesktop portal + libei |
+| macOS | CGEventTap + CGEventPost（cgo） |
+
+## 下载
+
+在 [Releases](https://github.com/meesrc/KMGo/releases) 页面下载对应平台的文件：
+
+| 平台 | 架构 | 文件 |
 | --- | --- | --- |
-| Windows | 低级钩子 + `SendInput` | 两台 Windows 互控已实际使用通过 |
-| Linux X11 | 纯 Go X11 协议（抓取 + XTEST） | 仅通过交叉编译检查，**未运行过** |
-| Linux Wayland | InputCapture / RemoteDesktop portal + libei | 仅通过交叉编译检查，**未运行过** |
-| macOS | CGEventTap + CGEventPost（cgo） | **未编译过**，首次构建可能需要修编译错误 |
+| Windows | x64、ARM64 | `KMGo-版本-windows-x64-setup.exe` 等安装包，或免安装的 `.zip` |
+| Windows | x86（32 位） | `KMGo-版本-windows-x86.zip`（免安装） |
+| Linux | x64、ARM64 | `KMGo-版本-linux-x64.tar.gz` 等 |
+| macOS | Intel（x64）、Apple 芯片（ARM64） | `KMGo-版本-macos-x64.dmg`、`KMGo-版本-macos-arm64.dmg` |
 
-Linux 和 macOS 上的剪贴板、开机自启、托盘代码同样没有运行过。
+macOS 版本没有用开发者证书签名，首次打开时在 Finder 里右键 KMGo 选"打开"，或运行 `xattr -cr /Applications/KMGo.app`。
 
 ## 功能
 

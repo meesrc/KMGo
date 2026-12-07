@@ -8,16 +8,27 @@ Written in Go with [Wails v3](https://v3.wails.io). Supports Windows, Linux (X11
 
 ![KMGo main window](docs/screenshot-en.png)
 
-## Platform status
+## Platform support
 
-| Platform | Implementation | Status |
+| Platform | Implementation |
+| --- | --- |
+| Windows | Low-level hooks + `SendInput` |
+| Linux X11 | Pure-Go X11 protocol (grab + XTEST) |
+| Linux Wayland | InputCapture / RemoteDesktop portal + libei |
+| macOS | CGEventTap + CGEventPost (cgo) |
+
+## Download
+
+Get the file for your platform from the [Releases](https://github.com/meesrc/KMGo/releases) page:
+
+| Platform | Architecture | File |
 | --- | --- | --- |
-| Windows | Low-level hooks + `SendInput` | In real use controlling two Windows machines both ways |
-| Linux X11 | Pure-Go X11 protocol (grab + XTEST) | Only checked by cross-compiling, **never run** |
-| Linux Wayland | InputCapture / RemoteDesktop portal + libei | Only checked by cross-compiling, **never run** |
-| macOS | CGEventTap + CGEventPost (cgo) | **Never compiled**; the first build may need compile errors fixed |
+| Windows | x64, ARM64 | installer such as `KMGo-<version>-windows-x64-setup.exe`, or a portable `.zip` |
+| Windows | x86 (32-bit) | `KMGo-<version>-windows-x86.zip` (portable) |
+| Linux | x64, ARM64 | `KMGo-<version>-linux-x64.tar.gz` etc. |
+| macOS | Intel (x64), Apple silicon (ARM64) | `KMGo-<version>-macos-x64.dmg`, `KMGo-<version>-macos-arm64.dmg` |
 
-The clipboard, start-at-boot and tray code on Linux and macOS has not been run either.
+The macOS builds are not signed with a developer certificate. On first launch, right-click KMGo in Finder and choose "Open", or run `xattr -cr /Applications/KMGo.app`.
 
 ## Features
 
