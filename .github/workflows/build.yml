@@ -54,15 +54,15 @@ jobs:
         run: |
           if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) { choco install nsis -y --no-progress }
           "C:\Program Files (x86)\NSIS" | Out-File -FilePath $env:GITHUB_PATH -Append
-      - name: Test
-        if: matrix.arch == 'amd64'
-        run: go test . ./internal/...
       - name: Build
         if: ${{ !matrix.installer }}
         run: wails3 task windows:build ARCH=${{ matrix.arch }}
       - name: Build and package
         if: matrix.installer
         run: wails3 task windows:package ARCH=${{ matrix.arch }}
+      - name: Test
+        if: matrix.arch == 'amd64'
+        run: go test . ./internal/...
       - name: Collect
         shell: bash
         run: |
